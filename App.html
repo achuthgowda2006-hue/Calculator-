@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark Calculator</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top, #0b1b3a, #040b1c);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        color: #fff;
+    }
+
+    .calculator {
+        background: #0b1224;
+        padding: 20px;
+        border-radius: 18px;
+        width: 320px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .display {
+        background: #050a18;
+        color: #fff;
+        font-size: 36px;
+        padding: 20px;
+        text-align: right;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        overflow-x: auto;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        background: #101b33;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        padding: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #18285a;
+    }
+
+    .operator {
+        background: #1c2d6b;
+    }
+
+    .operator:hover {
+        background: #263fa3;
+    }
+
+    .equal {
+        background: #2f6bff;
+        grid-column: span 2;
+    }
+
+    .equal:hover {
+        background: #4b84ff;
+    }
+
+    .info {
+        font-size: 12px;
+        text-align: center;
+        margin-top: 15px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display" class="display">0</div>
+
+    <div class="buttons">
+        <button onclick="clearDisplay()">AC</button>
+        <button onclick="deleteChar()">⌫</button>
+        <button onclick="append('%')">%</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <div class="info">
+        Operations: + − × ÷ % <br>
+        Keyboard supported (Enter = equals)
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+        if (display.innerText === "0") {
+            display.innerText = value;
+        } else {
+            display.innerText += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = "0";
+    }
+
+    function deleteChar() {
+        display.innerText = display.innerText.slice(0, -1) || "0";
+    }
+
+    function calculate() {
+        try {
+            display.innerText = eval(display.innerText);
+        } catch {
+            display.innerText = "Error";
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.key >= '0' && e.key <= '9') || "+-*/.%".includes(e.key)) {
+            append(e.key);
+        } else if (e.key === 'Enter') {
+            calculate();
+        } else if (e.key === 'Backspace') {
+            deleteChar();
+        } else if (e.key === 'Escape') {
+            clearDisplay();
+        }
+    });
+</script>
+
+</body>
+</html>
